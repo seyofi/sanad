@@ -37,6 +37,10 @@ For every user-visible change:
 - Printed documents stay bilingual; only the application chrome follows the interface language.
 - Arabic and English must both be checked: right-to-left layout, and numbers (always Latin digits, left-to-right).
 
+## The introduction page
+
+`site/` is the page people see first at `https://seyofi.github.io/sanad/`. Every text is in `site/content.json` in **both** languages; `site/index.template.html` only names the keys (`{{t:key}}`). `npm run build` (or just `npm run site`) turns it into `dist/site/`, and `npm run site:serve` lets you look at it at http://127.0.0.1:4173/ (add `?lang=ar` or `?lang=en`). The page has a strict Content-Security-Policy: no inline script or style attributes, nothing loaded from outside. What it says about the product is checked against the code (form prefixes, VAT rate, brand colours), so change the page when the product changes. After a release, run the **Live demo** workflow (Actions → Live demo → Run workflow) to publish it.
+
 ## Tests
 
 | Where | What | Notes |

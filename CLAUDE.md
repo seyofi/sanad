@@ -11,6 +11,7 @@ Single-file offline bilingual (Arabic/English) procurement-forms app. Built from
 5. The JS files in `src/js/` are concatenated into **one classic script** (top-level `let`/`const` are shared). They are not ES modules.
 6. Brand tokens live in `brand/brand.json` and `src/css/01-base.css` and must agree (a unit test checks it). Run `npm run brand` after changing the brand.
 7. The user's private data must never enter the repository: the app starts empty; screenshots use invented data only (`npm run screenshots`).
+8. The introduction page lives in `site/`: every text is in `site/content.json` in BOTH languages (the build refuses a missing, unused or wrong-script text), the page has a strict Content-Security-Policy (no inline script or style, no outside address), and what it says about the product (forms, prefixes, VAT, colours) is checked against the code by `tests/unit/site.test.mjs`. `npm run build` also builds `dist/site/` (the Pages site: `index.html` + `app.html`); publish it by running the "Live demo" workflow after a release.
 
 ## Gotchas learned the hard way
 

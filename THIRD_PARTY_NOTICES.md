@@ -10,7 +10,7 @@ Sanad is a single HTML file. The libraries and the font below are **embedded in 
 | [jsPDF](https://github.com/parallax/jsPDF) | 2.5.2 | MIT | Building the PDF file | `vendor/jspdf.umd.min.js` — **patched**, see [`vendor/README.md`](vendor/README.md) |
 | [docx](https://github.com/dolanmiu/docx) | as vendored (the minified file carries no version stamp) | MIT | Building the Word (.docx) file | `vendor/docx.min.js` |
 | [ExcelJS](https://github.com/exceljs/exceljs) | build dated 19-10-2023 | MIT | Building the Excel (.xlsx) file | `vendor/exceljs.min.js` |
-| [Cairo](https://fonts.google.com/specimen/Cairo) (Mohamed Gaber, Accademia di Belle Arti di Urbino) | 400 / 600 / 700 | SIL Open Font Licence 1.1 | Arabic and Latin text, on screen and in documents | `assets/fonts/Cairo-*.ttf`, embedded as base64 |
+| [Cairo](https://fonts.google.com/specimen/Cairo) (Mohamed Gaber, Accademia di Belle Arti di Urbino) | 400 / 600 / 700 | SIL Open Font Licence 1.1 | Arabic and Latin text, on screen and in documents | `assets/fonts/Cairo-*.ttf`, embedded as base64 (and served as plain files by the introduction page, `dist/site/fonts/`) |
 
 Development-only tools (not shipped inside `dist/sanad.html`): [opentype.js](https://github.com/opentypejs/opentype.js) (MIT, converts text to outlines for the logo files), [Playwright](https://playwright.dev) (Apache-2.0), [fake-indexeddb](https://github.com/dumbmatter/fakeIndexedDB) (Apache-2.0), [fflate](https://github.com/101arrowz/fflate) (MIT) and [Prettier](https://prettier.io) (MIT). Their exact versions are pinned in `package-lock.json`.
 

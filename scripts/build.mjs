@@ -56,4 +56,7 @@ export async function build({ outFile = p("dist", "sanad.html"), writeFiles = tr
 if (fileURLToPath(import.meta.url) === path.resolve(process.argv[1] || "")) {
   const r = await build();
   console.log(`built ${path.relative(ROOT, r.outFile)} — ${(r.bytes / 1048576).toFixed(2)} MB · ${r.jsFiles.length} js · ${r.cssFiles.length} css`);
+  const { buildSite } = await import("./build-site.mjs");   // the introduction page + live demo folder (dist/site), which contains a copy of the app
+  const s = buildSite({ appFile: r.outFile });
+  console.log(`built ${path.relative(ROOT, s.outDir)} — ${s.files} entries (the introduction page, the live demo and the manual)`);
 }

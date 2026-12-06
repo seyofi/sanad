@@ -7,7 +7,9 @@
 
 **Sanad** (سند — "voucher, deed, supporting document") is a bilingual procurement-forms system that lives in a **single HTML file** (`dist/sanad.html`, about 2.5 MB). Open it in a browser and work: no installation, no account, no internet, and nothing is sent anywhere.
 
-> **Try it now:** [seyofi.github.io/sanad](https://seyofi.github.io/sanad/) — the live demo is the same single file. Everything you type stays in your own browser; the page sends nothing anywhere.
+> **Introduction page:** [seyofi.github.io/sanad](https://seyofi.github.io/sanad/?lang=en) — what Sanad does and why, in Arabic and English.
+>
+> **Try it now:** [seyofi.github.io/sanad/app.html](https://seyofi.github.io/sanad/app.html) — the live demo is the same single file. Everything you type stays in your own browser; the page sends nothing anywhere.
 >
 > **Licence in one line:** free to use, including inside a company; not to be reused to build a competing product ([PolyForm Shield](LICENSE)). To rename it for your own use see [CONTRIBUTING](CONTRIBUTING.md#renaming-the-product).
 
@@ -60,6 +62,8 @@ npm test             # build + manual up to date + unit tests + browser end-to-e
 | `npm run docs:check` | Fails if the generated manual files are out of date, or `features.json` and the interface disagree |
 | `npm run test:unit` | Pure-logic tests: calculations, numbering, pagination, settings, database, export data, i18n, build, manual, brand |
 | `npm run test:e2e` | Drives the built file in a real browser: every form, export, flow, zoom, help, accessibility. Set `PW_CHANNEL=chrome` to use Chrome instead of Edge |
+| `npm run site` | Builds `dist/site/`: the introduction page, the live demo (`app.html`) and the manual. `npm run build` does this too |
+| `npm run site:serve` | Serves `dist/site/` at http://127.0.0.1:4173/ for a look before publishing |
 | `npm run screenshots` | Re-creates the images in `docs/img/` from the built app |
 | `npm run brand` | Re-creates the logo files and brand board from `brand/brand.json` |
 | `npm run hooks` | Turns on the pre-commit check in `.githooks/` |
@@ -73,6 +77,7 @@ src/i18n/      ar.json, en.json — the same keys in both (a test enforces it)
 features.json  SOURCE OF TRUTH for the user manual (Arabic + English) and the changelog
 docs/          generated manual (MANUAL.ar.md, MANUAL.en.md, manual.html) and screenshots
 brand/         visual identity: logo files, colours, brand board, guide
+site/          the introduction page (GitHub Pages): content.json (Arabic + English), template, CSS, JS
 vendor/        third-party libraries, as-is (see vendor/README.md)
 scripts/       build, manual generator, brand and screenshot tools
 tests/         unit/ (node:test) and e2e/ (Playwright + Edge)

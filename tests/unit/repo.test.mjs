@@ -86,11 +86,18 @@ test("CI runs the same checks as `npm test`, and the release is gated on them", 
   assert.match(rel, /tags:\s*\["v\*"\]/);
 });
 
-test("the live demo is the built single file, and the README links to it", () => {
+test("the Pages site is the built dist/site (introduction page + live demo), and the READMEs link to both", () => {
   const p = rd(".github/workflows/pages.yml");
-  assert.ok(p.includes("npm run build") && p.includes("cp dist/sanad.html _site/index.html") && p.includes("actions/deploy-pages"), "the Pages workflow builds and publishes dist/sanad.html as index.html");
+  assert.ok(p.includes("npm run build") && /path:\s*dist\/site\b/.test(p) && p.includes("actions/deploy-pages"), "the Pages workflow builds and publishes dist/site");
   assert.match(p, /workflow_dispatch/);
-  for (const f of ["README.md", "README.ar.md"]) assert.ok(rd(f).includes("https://seyofi.github.io/sanad/"), f + " links to the live demo");
+  for (const f of ["README.md", "README.ar.md"]) {
+    const t = rd(f);
+    assert.ok(t.includes("https://seyofi.github.io/sanad/?lang=") && t.includes("https://seyofi.github.io/sanad/app.html"), f + " links to the introduction page and to the live demo");
+  }
+  const b = rd("scripts/build.mjs");
+  assert.ok(b.includes("build-site.mjs"), "`npm run build` also builds the site, so the tests and the workflow always see it");
+  assert.equal(pkg.scripts.site, "node scripts/build-site.mjs"); assert.equal(pkg.scripts["site:serve"], "node scripts/serve-site.mjs");
+  for (const f of ["site/content.json", "site/index.template.html", "site/landing.css", "site/landing.js", "scripts/build-site.mjs", "scripts/serve-site.mjs"]) assert.ok(exists(f), f + " exists");
 });
 
 test("the pre-commit hook runs the build, the manual check and the unit tests", () => {
