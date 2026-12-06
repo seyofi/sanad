@@ -1,0 +1,37 @@
+{
+  "name": { "ar": "سند", "en": "Sanad" },
+  "tagline": { "ar": "نماذج المشتريات وزيارات المواقع", "en": "Procurement forms & site visits" },
+  "concept": "voucher-book",
+  "colors": {
+    "ink":       { "hex": "#232C86", "css": "--ink",        "role": { "ar": "اللون الأساسي: حبر الختم", "en": "Primary: stamp ink" } },
+    "inkDeep":   { "hex": "#141A52", "css": "--ink-deep",   "role": { "ar": "العناوين والخلفيات الداكنة", "en": "Headings and dark backgrounds" } },
+    "inkSoft":   { "hex": "#E8EAF8", "css": "--ink-soft",   "role": { "ar": "تظليل خفيف", "en": "Soft tint" } },
+    "serial":    { "hex": "#D2392C", "css": "--serial",     "role": { "ar": "لون التمييز: الرقم التسلسلي (للأشكال والنقطة)", "en": "Accent: the serial number (shapes and the dot)" } },
+    "serialInk": { "hex": "#BF2F23", "css": "--serial-ink", "role": { "ar": "الأحمر الأغمق للنصوص الصغيرة", "en": "Darker red for small text" } },
+    "paper":     { "hex": "#F3F5F9", "css": "--paper",      "role": { "ar": "ورق الدفتر", "en": "Ledger paper" } },
+    "verified":  { "hex": "#177A5B", "css": "--ok",         "role": { "ar": "تم / معتمد", "en": "Done / verified" } },
+    "caution":   { "hex": "#B4541A", "css": "--warn",       "role": { "ar": "تنبيه", "en": "Caution" } },
+    "gray":      { "hex": "#5A6275", "css": "--gray",       "role": { "ar": "نص ثانوي", "en": "Secondary text" } }
+  },
+  "pairs": [
+    { "fg": "ink", "bg": "paper", "use": "links, primary text on the app background" },
+    { "fg": "inkDeep", "bg": "paper", "use": "headings" },
+    { "fg": "serialInk", "bg": "paper", "use": "small serial numbers" },
+    { "fg": "verified", "bg": "paper", "use": "saved / verified states" },
+    { "fg": "gray", "bg": "paper", "use": "secondary text" },
+    { "fg": "paper", "bg": "ink", "use": "text on primary buttons" },
+    { "fg": "paper", "bg": "inkDeep", "use": "text on the dark header" }
+  ],
+  "type": {
+    "family": "Cairo",
+    "weights": { "regular": 400, "semibold": 600, "bold": 700 },
+    "note": { "ar": "خط واحد للعربية واللاتينية. الأرقام لاتينية واتجاهها من اليسار.", "en": "One family for Arabic and Latin. Digits are Latin and always left-to-right." }
+  },
+  "mark": {
+    "file": "logo-mark.svg",
+    "viewBox": "0 0 64 64",
+    "clearSpaceRatio": 0.25,
+    "minSizePx": 16
+  },
+  "radius": { "tile": 15, "ui": 10 }
+}

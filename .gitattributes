@@ -1,0 +1,13 @@
+# One line ending everywhere, so the generated files (docs/, CHANGELOG.md) compare equal on every OS
+* text=auto eol=lf
+
+*.png binary
+*.ttf binary
+*.ico binary
+
+# vendored, minified libraries: never reformat or diff line by line
+vendor/*.js -diff linguist-vendored
+dist/** linguist-generated
+docs/MANUAL.*.md linguist-generated
+docs/manual.html linguist-generated
+CHANGELOG.md linguist-generated

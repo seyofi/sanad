@@ -1,0 +1,45 @@
+name: Release
+
+# Push a tag such as v1.0.0 → the tests run, then dist/sanad.html is attached to a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: The tag must match the version in package.json and features.json
+        run: |
+          v="$(node -p "require('./package.json').version")"
+          test "refs/tags/v$v" = "$GITHUB_REF" || { echo "tag $GITHUB_REF does not match version $v"; exit 1; }
+
+      - run: npm run build
+      - run: git diff --exit-code -- docs CHANGELOG.md
+      - run: npm run test:unit
+      - run: npm run test:e2e
+        env:
+          PW_CHANNEL: chrome
+
+      - name: Name the file after the version
+        run: cp dist/sanad.html "sanad-${GITHUB_REF_NAME}.html"
+
+      - name: Create the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            sanad-${{ github.ref_name }}.html
+            docs/MANUAL.en.md
+            docs/MANUAL.ar.md
+          generate_release_notes: true

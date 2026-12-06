@@ -1,0 +1,71 @@
+/* ---------- print ---------- */
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+    height: auto;
+    overflow: visible;
+    display: block;
+  }
+  .top,
+  .side,
+  .titlebar,
+  .phototools,
+  .word-ribbon,
+  .shade,
+  dialog,
+  #toast,
+  #busy,
+  #measure,
+  .sug,
+  #dashboard,
+  .photo-tools,
+  .logo-slot {
+    display: none !important;
+  }
+  .wrap,
+  .main,
+  .stage {
+    display: block;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    height: auto;
+  }
+  .zw {
+    width: auto !important;
+    height: auto !important;
+    margin: 0;
+  }
+  .pages {
+    position: static;
+    transform: none !important;
+    display: block;
+    width: auto;
+  }
+  .sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+  }
+  .pages > .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .f:empty::before {
+    content: attr(data-ph);
+  }
+  .f.cap:empty::before {
+    content: "";
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

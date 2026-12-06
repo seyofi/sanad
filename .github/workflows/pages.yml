@@ -1,0 +1,45 @@
+name: Live demo
+
+# Publishes dist/sanad.html as the GitHub Pages site (the "live demo" linked from the README).
+# Run it by hand after a release: Actions → Live demo → Run workflow (a release created by the Release workflow
+# cannot start another workflow by itself, because GitHub does not chain workflows started with the built-in token).
+# One-time set-up in the repository: Settings → Pages → Build and deployment → Source: GitHub Actions.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+      - name: Put the single file at the site root
+        run: |
+          mkdir _site
+          cp dist/sanad.html _site/index.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

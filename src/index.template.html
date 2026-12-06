@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<!-- The application never contacts a server. This policy makes the browser enforce it: nothing can be loaded from or sent to the internet, even if a file the user imports tried to. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src blob: data:; connect-src data: blob:; frame-src about: blob: data:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141A52">
+<meta name="application-name" content="Sanad · سند">
+<meta name="author" content="Seyofi Intelligent Core">
+<meta name="copyright" content="© 2026 Seyofi Intelligent Core — PolyForm Shield License 1.0.0">
+<!-- Sanad · سند — Required Notice: Copyright (c) 2026 Seyofi Intelligent Core. Licensed under the PolyForm Shield License 1.0.0 (https://polyformproject.org/licenses/shield/1.0.0). Free to use; not to be used to provide a competing product. The embedded libraries and the Cairo font keep their own licences (THIRD_PARTY_NOTICES.md). -->
+<title>سند — نظام النماذج</title>
+<link rel="icon" href="{{FAVICON}}">
+<style>
+/*{{FONTS}}*/
+/*{{CSS}}*/
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <symbol id="mark" viewBox="0 0 64 64">{{MARK}}</symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 9h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M4 15h16M10 5v14"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <button id="btnMenu" type="button" data-i18n-aria="top.menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+ <div class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><div><span id="brandName"></span><small id="brandSub"></small></div></div>
+ <button id="btnDash" type="button" data-i18n-title="top.dash"><svg class="ic"><use href="#i-home"/></svg><span class="t" data-i18n="top.dash"></span></button>
+ <button id="btnNew" type="button"><svg class="ic"><use href="#i-plus"/></svg><span class="t" data-i18n="top.new"></span></button>
+ <button id="btnSave" type="button" class="pri"><svg class="ic"><use href="#i-save"/></svg><span class="t" data-i18n="top.save"></span></button>
+ <button id="btnPrint" type="button"><svg class="ic"><use href="#i-print"/></svg><span class="t" data-i18n="top.print"></span></button>
+ <button id="btnExport" type="button"><svg class="ic"><use href="#i-download"/></svg><span class="t" data-i18n="top.export"></span></button>
+ <button id="btnRecords" type="button"><svg class="ic"><use href="#i-list"/></svg><span class="t" data-i18n="top.records"></span></button>
+ <button id="btnVisits" type="button"><svg class="ic"><use href="#i-pin"/></svg><span class="t" data-i18n="top.visits"></span></button>
+ <span class="sp"></span>
+ <span id="state" role="status" aria-live="polite"></span>
+ <button id="btnLang" type="button" data-i18n-title="top.langTitle"><span data-i18n="top.lang"></span></button>
+ <button id="btnHelp" type="button" data-i18n-title="top.help"><svg class="ic"><use href="#i-help"/></svg><span class="t" data-i18n="top.help"></span></button>
+</header>
+
+<nav id="wordRibbon" class="word-ribbon" data-i18n-aria="rb.aria">
+ <div class="ribbon-tabs" role="tablist">
+  <button class="ribbon-tab active" data-ribbon-tab="home" role="tab" aria-selected="true" data-i18n="rb.tab.home"></button>
+  <button class="ribbon-tab" data-ribbon-tab="insert" role="tab" aria-selected="false" data-i18n="rb.tab.insert"></button>
+  <button class="ribbon-tab" data-ribbon-tab="layout" role="tab" aria-selected="false" data-i18n="rb.tab.layout"></button>
+  <button class="ribbon-tab" data-ribbon-tab="review" role="tab" aria-selected="false" data-i18n="rb.tab.review"></button>
+  <button class="ribbon-tab" data-ribbon-tab="view" role="tab" aria-selected="false" data-i18n="rb.tab.view"></button>
+  <button id="btnRibbonCustomize" class="ribbon-customize" type="button" data-i18n="rb.customize"></button>
+ </div>
+ <div class="ribbon-panel active" data-ribbon-panel="home" role="tabpanel">
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn" data-ribbon-cmd="undo" data-i18n-title="rb.undo"><b class="ri">↶</b><span data-i18n="rb.undo"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="redo" data-i18n-title="rb.redo"><b class="ri">↷</b><span data-i18n="rb.redo"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.history"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn" data-ribbon-cmd="bold" data-i18n-title="rb.bold"><b class="ri">B</b><span data-i18n="rb.bold"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="italic" data-i18n-title="rb.italic"><i class="ri">I</i><span data-i18n="rb.italic"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="underline" data-i18n-title="rb.underline"><u class="ri">U</u><span data-i18n="rb.underline"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="strikeThrough" data-i18n-title="rb.strike"><s class="ri">S</s><span data-i18n="rb.strike"></span></button>
+   <span class="ribbon-sep"></span>
+   <select class="ribbon-select" data-ribbon-cmd="fontName" data-i18n-title="rb.fontName"><option value="Cairo">Cairo</option><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option><option value="Times New Roman">Times</option></select>
+   <select class="ribbon-select" data-ribbon-cmd="fontSize" data-i18n-title="rb.fontSize"><option value="2">10</option><option value="3" selected>12</option><option value="4">14</option><option value="5">18</option><option value="6">24</option></select>
+   <input class="ribbon-color" type="color" data-ribbon-cmd="foreColor" value="#141a52" data-i18n-title="rb.color">
+  </div><small class="ribbon-group-label" data-i18n="rb.g.font"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn" data-ribbon-cmd="justifyRight" data-i18n-title="rb.alignRight"><b class="ri">≡</b><span data-i18n="rb.alignRight"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="justifyCenter" data-i18n-title="rb.alignCenter"><b class="ri">≡</b><span data-i18n="rb.alignCenter"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="justifyLeft" data-i18n-title="rb.alignLeft"><b class="ri">≡</b><span data-i18n="rb.alignLeft"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="justifyFull" data-i18n-title="rb.justify"><b class="ri">☰</b><span data-i18n="rb.justify"></span></button>
+   <span class="ribbon-sep"></span>
+   <button class="ribbon-btn" data-ribbon-cmd="insertUnorderedList" data-i18n-title="rb.bullets"><b class="ri">•≡</b><span data-i18n="rb.bullets"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="insertOrderedList" data-i18n-title="rb.numbers"><b class="ri">1≡</b><span data-i18n="rb.numbers"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.paragraph"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="clear" data-i18n-title="rb.clear"><b class="ri">✧</b><span data-i18n="rb.clear"></span></button>
+   <button class="ribbon-btn wide" data-ribbon-cmd="save" data-i18n-title="rb.save"><b class="ri">▣</b><span data-i18n="rb.save"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.edit"></small></div>
+ </div>
+ <div class="ribbon-panel" data-ribbon-panel="insert" role="tabpanel">
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="insertDate"><b class="ri">▣</b><span data-i18n="rb.date"></span></button>
+   <button class="ribbon-btn wide" data-ribbon-cmd="insertLine"><b class="ri">―</b><span data-i18n="rb.line"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.text"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="print"><b class="ri">⎙</b><span data-i18n="rb.print"></span></button>
+   <button class="ribbon-btn wide" data-ribbon-cmd="export"><b class="ri">⇩</b><span data-i18n="rb.export"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.files"></small></div>
+ </div>
+ <div class="ribbon-panel" data-ribbon-panel="layout" role="tabpanel">
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn" data-ribbon-cmd="zoomOut"><b class="ri">−</b><span data-i18n="rb.zoomOut"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="zoomFit"><b class="ri">▣</b><span data-i18n="rb.zoomFit"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="zoomIn"><b class="ri">＋</b><span data-i18n="rb.zoomIn"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.zoom"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="dashboard"><b class="ri">⌂</b><span data-i18n="rb.dashboard"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.nav"></small></div>
+ </div>
+ <div class="ribbon-panel" data-ribbon-panel="review" role="tabpanel">
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="spellcheck"><b class="ri">✓</b><span data-i18n="rb.check"></span></button>
+   <button class="ribbon-btn wide" data-ribbon-cmd="records"><b class="ri">☰</b><span data-i18n="rb.records"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.review"></small></div>
+ </div>
+ <div class="ribbon-panel" data-ribbon-panel="view" role="tabpanel">
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn" data-ribbon-cmd="zoomOut"><b class="ri">−</b><span data-i18n="rb.zoomOut"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="zoomFit"><b class="ri">▣</b><span data-i18n="rb.zoomFit"></span></button>
+   <button class="ribbon-btn" data-ribbon-cmd="zoomIn"><b class="ri">＋</b><span data-i18n="rb.zoomIn"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.doc"></small></div>
+  <div class="ribbon-group"><div class="ribbon-group-body">
+   <button class="ribbon-btn wide" data-ribbon-cmd="fullscreen"><b class="ri">⛶</b><span data-i18n="rb.fullscreen"></span></button>
+  </div><small class="ribbon-group-label" data-i18n="rb.g.window"></small></div>
+ </div>
+</nav>
+
+<dialog id="dlgRibbonCustomize" class="ribbon-custom-dialog">
+ <div class="dh"><h3 data-i18n="rb.custTitle"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db">
+  <div class="ribbon-custom-head"><h4 data-i18n="rb.custHead"></h4><p data-i18n="rb.custHelp"></p>
+   <div class="ribbon-custom-options"><label><input id="ribbonCompact" type="checkbox"> <span data-i18n="rb.compact"></span></label><label><span data-i18n="rb.accent"></span> <input id="ribbonAccent" type="color" value="#232c86"></label></div>
+  </div>
+  <div id="ribbonCustomizeList" class="ribbon-custom-list"></div>
+  <div class="ribbon-custom-foot"><span id="ribbonCustomizeStatus"></span><span><button id="ribbonReset" type="button" data-i18n="rb.reset"></button><button id="ribbonSave" type="button" class="primary" data-i18n="rb.saveCust"></button></span></div>
+ </div>
+</dialog>
+
+<div class="shade" id="shade"></div>
+<div class="wrap">
+ <aside class="side">
+  <button id="sideDash" type="button" class="side-dash"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="top.dash"></span></button>
+  <h4 data-i18n="side.forms"></h4>
+  <div class="nav"></div>
+  <div class="tools">
+   <h4 data-i18n="side.data"></h4>
+   <button id="btnDir" type="button"><svg class="ic"><use href="#i-folder"/></svg><span id="btnDirT" data-i18n="dir.choose"></span></button>
+   <div id="dirState"></div>
+   <button id="btnBackup" type="button"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="side.backup"></span> <i id="bkBadge" hidden></i></button>
+   <button id="btnRestore" type="button"><svg class="ic"><use href="#i-upload"/></svg><span data-i18n="side.restore"></span></button>
+   <button id="btnCSV" type="button"><svg class="ic"><use href="#i-table"/></svg><span data-i18n="side.csv"></span></button>
+   <button id="btnSql" type="button"><svg class="ic"><use href="#i-code"/></svg><span data-i18n="side.sql"></span></button>
+   <button id="btnDb" type="button"><svg class="ic"><use href="#i-db"/></svg><span data-i18n="side.db"></span></button>
+   <button id="btnSet" type="button"><svg class="ic"><use href="#i-sliders"/></svg><span data-i18n="side.settings"></span></button>
+   <div id="bk"></div>
+   <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+ </aside>
+ <main class="main">
+  <div class="titlebar">
+   <span id="title"></span><span id="pageInfo" hidden></span>
+   <button id="btnImport" type="button" hidden></button>
+   <span class="form-actions"><button id="btnFormPrint" type="button" class="form-action primary"><svg class="ic"><use href="#i-print"/></svg><span data-i18n="title.print"></span></button><button id="btnFormExport" type="button" class="form-action"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="title.export"></span></button></span>
+   <span class="hint" data-i18n="title.hint"></span>
+   <span class="zoom"><button id="zOut" type="button" data-i18n-aria="zoom.out" data-i18n-title="zoom.out">−</button><button id="zFit" type="button" data-i18n-title="zoom.fit">100%</button><button id="zIn" type="button" data-i18n-aria="zoom.in" data-i18n-title="zoom.in">＋</button></span>
+  </div>
+  <div id="photoTools" class="phototools" hidden>
+   <button id="btnPhotoAdd" type="button"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="photo.add"></span></button>
+   <button id="btnPhotoCam" type="button"><svg class="ic"><use href="#i-camera"/></svg><span data-i18n="photo.camera"></span></button>
+   <button id="btnPhotoClear" type="button" class="ghost"><svg class="ic"><use href="#i-trash"/></svg><span data-i18n="photo.clear"></span></button>
+   <span class="hintp" data-i18n="photo.hint"></span>
+   <input type="file" id="photoFile" accept="image/*" multiple hidden>
+   <input type="file" id="photoCam" accept="image/*" capture="environment" hidden>
+  </div>
+  <div class="stage" id="stage">
+   <section id="dashboard" class="dashboard" hidden></section>
+   <div class="zw" id="zw"><div class="pages" id="pages"></div></div>
+  </div>
+ </main>
+</div>
+<input type="file" id="logoPick" accept="image/*" hidden>
+
+<dialog id="dlg">
+ <div class="dh"><h3 id="dlgTitle"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db">
+  <div class="filters"><input id="q" type="search" data-i18n-ph="rec.search" data-i18n-aria="rec.search"><select id="fform" data-i18n-aria="rec.form"></select>
+   <label id="trashWrap" class="chk-inline"><input type="checkbox" id="showTrash"> <span data-i18n="rec.showTrash"></span></label><button id="emptyTrash" type="button" class="sec" hidden data-i18n="rec.emptyTrash"></button></div>
+  <div class="list"><table><thead><tr><th data-i18n="rec.form"></th><th data-i18n="rec.no"></th><th data-i18n="rec.date"></th><th data-i18n="rec.party"></th><th data-i18n="rec.project"></th><th data-i18n="rec.updated"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div id="count" role="status"></div>
+ </div>
+</dialog>
+
+<dialog id="dlgVisits" class="wide">
+ <div class="dh"><h3 data-i18n="visits.title"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db">
+  <div id="vstats" class="stats"></div>
+  <div class="filters"><input id="vq" type="search" data-i18n-ph="visits.search" data-i18n-aria="visits.search"><select id="vproj" data-i18n-aria="rec.project"></select>
+   <label class="chk-inline"><span data-i18n="visits.from"></span> <input id="vfrom" type="date"></label><label class="chk-inline"><span data-i18n="visits.to"></span> <input id="vto" type="date"></label></div>
+  <div class="list"><table><thead><tr><th data-i18n="rec.no"></th><th data-i18n="rec.date"></th><th data-i18n="rec.project"></th><th data-i18n="visits.location"></th><th data-i18n="visits.subject"></th><th data-i18n="visits.by"></th><th data-i18n="visits.findings"></th><th data-i18n="visits.photos"></th></tr></thead><tbody id="vrows"></tbody></table></div>
+  <div id="vcount" role="status"></div>
+  <div class="vtools"><button id="vNew" type="button" class="btn" data-i18n="visits.new"></button><button id="vCsv" type="button" class="sec" data-i18n="visits.csv"></button><button id="vSql" type="button" class="sec" data-i18n="visits.sql"></button></div>
+ </div>
+</dialog>
+
+<dialog id="dlgSet" class="wide">
+ <div class="dh"><h3 data-i18n="set.title"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db set" id="setBody"></div>
+ <div class="dfoot"><button id="saveSet" type="button" data-i18n="set.save"></button><button class="close sec" type="button" data-i18n="btn.cancel"></button></div>
+</dialog>
+
+<dialog id="dlgExp" class="small">
+ <div class="dh"><h3 data-i18n="exp.title"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db exp">
+  <button type="button" data-fmt="pdf"><b>PDF</b><small data-i18n="exp.pdf"></small></button>
+  <button type="button" data-fmt="docx"><b>Word</b><small data-i18n="exp.docx"></small></button>
+  <button type="button" data-fmt="xlsx"><b>Excel</b><small data-i18n="exp.xlsx"></small></button>
+  <button type="button" data-fmt="pdf,docx,xlsx" class="all"><b data-i18n="exp.all"></b><small>PDF + Word + Excel</small></button>
+ </div>
+</dialog>
+
+<dialog id="dlgReady" class="small">
+ <div class="dh"><h3 data-i18n="exp.ready"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db"><ul id="readyList" class="rlist"></ul><p id="readyNote" class="help"></p>
+  <div class="rbtns"><button id="btnShare" type="button" class="pri" data-i18n="exp.share"></button><button id="btnAsk" type="button" data-i18n="exp.choose"></button><button id="btnDl" type="button" data-i18n="exp.download"></button></div></div>
+</dialog>
+
+<dialog id="dlgDb" class="wide">
+ <div class="dh"><h3 data-i18n="db.title"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="db" id="dbBody"></div>
+</dialog>
+
+<dialog id="dlgSetup" class="small">
+ <div class="dh"><h3 data-i18n="setup.title"></h3></div>
+ <div class="db setup">
+  <p class="lead" data-i18n="setup.lead"></p>
+  <label data-i18n="set.lang"></label>
+  <div class="lang-switch"><button id="wLangAr" type="button">العربية</button><button id="wLangEn" type="button">English</button></div>
+  <label for="wCompany"><span data-i18n="set.company"></span> <span class="opt-note" data-i18n="setup.optional"></span></label><input id="wCompany" autocomplete="off">
+  <label for="wUser"><span data-i18n="set.user"></span> <span class="opt-note" data-i18n="setup.optional"></span></label><input id="wUser" autocomplete="off">
+  <label for="wProject"><span data-i18n="setup.project"></span> <span class="opt-note" data-i18n="setup.optional"></span></label><input id="wProject" autocomplete="off">
+  <label for="wVat" data-i18n="set.vat"></label><input id="wVat" type="number" step="0.01" min="0" max="100">
+  <p class="help" data-i18n="setup.privacy"></p>
+ </div>
+ <div class="dfoot"><button id="wSkip" type="button" class="sec" data-i18n="setup.skip"></button><button id="wStart" type="button" data-i18n="setup.start"></button></div>
+</dialog>
+
+<dialog id="dlgHelp" class="help-dlg">
+ <div class="dh"><h3 data-i18n="help.title"></h3><button class="close" type="button" data-i18n-aria="btn.close">×</button></div>
+ <div class="help-wrap">
+  <div class="help-toc"><input id="helpQ" type="search" data-i18n-ph="help.search" data-i18n-aria="help.search"><div id="helpToc"></div></div>
+  <div class="help-body"><p id="helpNone" class="help" hidden data-i18n="help.none"></p><div id="helpBody"></div></div>
+ </div>
+ <div class="help-foot"><span id="helpVer"></span><span data-i18n="help.foot"></span></div>
+</dialog>
+
+<dialog id="dlgMsg" class="small">
+ <div class="dh"><h3 id="msgTitle"></h3></div>
+ <div class="db msg-body" id="msgBody"></div>
+ <div class="dfoot"><button id="msgCancel" type="button" class="sec" hidden></button><button id="msgOk" type="button"></button></div>
+</dialog>
+
+<div id="busy" role="alert"><div><span class="spin"></span><span id="busyTxt"></span></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2em;font:16px sans-serif">JavaScript is required · هذا التطبيق يحتاج تفعيل JavaScript.</p></noscript>
+
+<!--@VENDOR-->
+<script>
+/*{{APP}}*/
+</script>
+</body>
+</html>

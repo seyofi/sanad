@@ -1,0 +1,493 @@
+{
+  "$comment": "SOURCE OF TRUTH FOR THE USER MANUAL (Arabic + English). The in-app Help, docs/MANUAL.ar.md, docs/MANUAL.en.md and docs/manual.html are generated from this file plus the form definitions in src/js/02-forms.js. Add or change a feature here (BOTH languages), add a changelog entry, then run `npm test`. Body lines: plain = paragraph · '- ' bullet · '1. ' numbered step · '## ' sub-heading · '> ' tip box · **bold** · `code` · [text](#section-id) link.",
+  "version": "1.0.0",
+
+  "intro": {
+    "ar": [
+      "«سند» نظام نماذج مشتريات وتقارير زيارات مواقع يعمل بالكامل داخل المتصفح، دون إنترنت ودون خادم. تُحفظ مستنداتك في قاعدة بيانات داخل جهازك، ويمكنك طباعتها أو تصديرها بصيغ PDF وWord وExcel.",
+      "هذا الدليل يُحدَّث تلقائيًا مع كل إصدار: كل ميزة جديدة تُضاف إلى ملف الميزات فتظهر هنا وفي نافذة المساعدة داخل النظام."
+    ],
+    "en": [
+      "Sanad is a procurement-forms and site-visit-report system that runs entirely in the browser — no internet and no server. Your documents are saved in a database on your own device, and you can print them or export them as PDF, Word and Excel.",
+      "This manual updates automatically with every release: each new feature is added to the features file, so it appears here and in the Help window inside the system."
+    ]
+  },
+
+  "forms": {
+    "MR": {
+      "purpose": { "ar": "يطلب الموقع المواد اللازمة من المشتريات: البنود والمواصفات والوحدات والكميات وتاريخ الاحتياج والأولوية. وهو نقطة البداية لأمر الشراء.", "en": "The site asks procurement for the materials it needs: items, specifications, units, quantities, required date and priority. It is the starting point of a purchase order." },
+      "tip": { "ar": "حين تُنشئ أمر شراء يمكنك استيراد بنود هذا الطلب بضغطة واحدة.", "en": "When you create a purchase order you can import this request's items with one click." }
+    },
+    "PO": {
+      "purpose": { "ar": "أمر شراء إلى مورّد: البنود والكميات وأسعار الوحدة، ثم المجموع الفرعي وضريبة القيمة المضافة والإجمالي، مع شروط الدفع والتسليم.", "en": "An order to a supplier: items, quantities and unit prices, then subtotal, VAT and grand total, with payment and delivery terms." },
+      "tip": { "ar": "الإجماليات تُحسب تلقائيًا، ونسبة الضريبة من الإعدادات (15٪ افتراضيًا). يحتفظ ملف Excel بالمعادلات الحيّة.", "en": "Totals are calculated for you and the VAT rate comes from Settings (15 % by default). The Excel file keeps live formulas." }
+    },
+    "GRN": {
+      "purpose": { "ar": "يوثّق استلام المواد في الموقع مقابل أمر شراء: الكمية حسب إشعار التسليم والكمية المستلمة والحالة، مع قائمة فحوصات الاستلام.", "en": "Records the goods received on site against a purchase order: quantity per delivery note, quantity received and condition, plus a receiving checklist." },
+      "tip": { "ar": "استورد البنود من أمر الشراء ثم عدّل الكمية المستلمة فقط.", "en": "Import the items from the purchase order, then adjust only the received quantity." }
+    },
+    "AUT": {
+      "purpose": { "ar": "جدول بصلاحيات الاعتماد: الإجراء والمسؤول وحدّ الصلاحية والمعتمِد، مع قائمة المفوَّضين بالتوقيع ونموذج توقيعهم.", "en": "A table of approval authorities: action, responsible person, limit and approver, with a list of authorized signatories and their specimen signatures." },
+      "tip": { "ar": "لا يحتاج هذا النموذج إلى رقم تسلسلي؛ يُسمّى الملف المُصدَّر باسم النموذج وتاريخ اليوم.", "en": "This form has no serial number; exported files are named after the form and today's date." }
+    },
+    "HND": {
+      "purpose": { "ar": "تسليم عهدة من شخص إلى آخر: بيانات المسلِّم والمستلم والغرض ومدة العهدة، وقائمة الأصناف وحالتها، مع إقرار التسليم والتواقيع.", "en": "Handing custody from one person to another: giver, receiver, purpose and period, the list of items and their condition, with a handover statement and signatures." },
+      "tip": { "ar": "يمكن ترك «مدة العهدة» مفتوحة بخيار «حتى انتهاء الحاجة».", "en": "The custody period can stay open with the “until no longer needed” option." }
+    },
+    "PAY": {
+      "purpose": { "ar": "أمر دفع لتحويل مبلغ إلى مستفيد: رقم الفاتورة والوصف والمبلغ والضريبة والمبلغ كتابةً، وبيانات البنك والآيبان.", "en": "A payment order to transfer money to a beneficiary: invoice number, description, amount, VAT and the amount in words, plus bank and IBAN details." },
+      "tip": { "ar": "يُتحقَّق من الآيبان (SA + 22 رقمًا مع أرقام التحقق). لغة «المبلغ كتابةً» تُختار من الإعدادات.", "en": "The IBAN is validated (SA + 22 digits with check digits). The language of “amount in words” is chosen in Settings." }
+    },
+    "SVR": {
+      "purpose": { "ar": "تقرير زيارة موقع متعدد الصفحات: مقدمة وملخص، جدول ملاحظات ومعوقات وإجراءات مطلوبة، صور ميدانية، توصيات وموعد المتابعة. تُضاف صفحات جديدة تلقائيًا كلما امتلأت الصفحة.", "en": "A multi-page site-visit report: introduction and summary, a table of observations, obstructions and required actions, site photos, recommendations and the next follow-up. New pages open automatically whenever a page fills up." },
+      "tip": { "ar": "اقرأ الفصل [تقرير زيارة الموقع](#svr) لتفاصيل الصفحات والصور.", "en": "See [Site Visit Report](#svr) for the details of pages and photos." }
+    }
+  },
+
+  "features": [
+    {
+      "id": "start",
+      "title": { "ar": "البدء السريع", "en": "Quick start" },
+      "ui": ["dlgSetup", "wLangAr", "wLangEn", "wSkip", "wStart", "btnNew", "btnDash", "sideDash", "btnMenu"],
+      "body": {
+        "ar": [
+          "1. افتح الملف `sanad.html` بمتصفح Edge أو Chrome أو Safari (بالنقر المزدوج). لا يحتاج إلى تثبيت أو إنترنت.",
+          "2. في أول تشغيل تظهر نافذة ترحيب: اكتب اسم شركتك واسم أول مشروع (اختياري)، أو اضغط «تخطّي». كل شيء قابل للتغيير لاحقًا من الإعدادات.",
+          "3. تظهر لوحة المعلومات. اضغط على أي نموذج لبدء مستند جديد، أو اضغط «جديد».",
+          "4. املأ الحقول ثم اضغط «حفظ» (أو Ctrl+S). يُعطى المستند رقمًا تلقائيًا مثل `MR-2026-0001`.",
+          "5. اضغط «تصدير» لإنشاء PDF أو Word أو Excel، أو «طباعة».",
+          "> النظام يبدأ فارغًا تمامًا: لا توجد بيانات شركة أو مشاريع أو مستندات مسبقة. كل ما تكتبه يبقى على جهازك ولا يُرسل إلى أي خادم.",
+          "على الشاشات الصغيرة (الهاتف واللوحي) تكون قائمة النماذج في درج جانبي: اضغط زر القائمة لفتحه."
+        ],
+        "en": [
+          "1. Open the file `sanad.html` in Edge, Chrome or Safari (double-click it). Nothing to install, no internet needed.",
+          "2. On first run a welcome window appears: type your company name and your first project (optional) or press “Skip”. Everything can be changed later in Settings.",
+          "3. The dashboard appears. Click any form to start a new document, or press “New”.",
+          "4. Fill in the fields and press “Save” (or Ctrl+S). The document gets an automatic number such as `MR-2026-0001`.",
+          "5. Press “Export” to create PDF, Word or Excel, or “Print”.",
+          "> The system starts completely empty: no company data, projects or documents are pre-filled. Everything you type stays on your device and is never sent to a server.",
+          "On small screens (phones and tablets) the list of forms lives in a side drawer: press the menu button to open it."
+        ]
+      }
+    },
+    {
+      "id": "editing",
+      "title": { "ar": "تعبئة المستند", "en": "Filling in a document" },
+      "ui": ["btnImport", "btnRibbonCustomize", "ribbonReset", "ribbonSave", "dlgRibbonCustomize"],
+      "body": {
+        "ar": [
+          "## الكتابة والتنقل",
+          "- انقر أي حقل واكتب. **Enter** ينقلك إلى الحقل التالي و**Shift+Enter** إلى السابق. في الحقول متعددة الأسطر يضيف Enter سطرًا جديدًا، و**Ctrl+Enter** ينتقل إلى الحقل التالي.",
+          "- مربعات الاختيار تُفعَّل بالنقر أو بمفتاح المسافة. بعض الأعمدة تقبل أكثر من خيار.",
+          "- الرقم يُولَّد تلقائيًا (البادئة والسنة وعدد الخانات من الإعدادات)، والتاريخ يبدأ بتاريخ اليوم.",
+          "- الحقول الإلزامية تُعلَّم عند الحفظ: إن نقص حقل يرفض النظام الحفظ ويُظلّل أول حقل ناقص.",
+          "## الحسابات",
+          "- في أمر الشراء وأمر الدفع: إجمالي السطر = الكمية × سعر الوحدة، ثم المجموع الفرعي وضريبة القيمة المضافة (من الإعدادات) والإجمالي.",
+          "- «المبلغ كتابةً» يُكتب تلقائيًا بالعربية أو الإنجليزية أو بهما حسب الإعدادات.",
+          "- الآيبان يُتحقَّق منه: SA ثم 22 رقمًا، مع أرقام التحقق.",
+          "## استيراد من مستند سابق",
+          "- زر «استيراد» يأخذ بيانات من مستند محفوظ: أمر شراء من طلب مواد، ومحضر استلام من أمر شراء، وأمر دفع من أمر شراء. تُنقل المشاريع والبنود والمورّد، ويُسجَّل المرجع.",
+          "## الاقتراحات والتعبئة الذكية",
+          "- أثناء الكتابة تظهر اقتراحات من مستنداتك السابقة (المورّد، المشروع، الوحدة، البند…).",
+          "- التعبئة الذكية: اختيار مورّد أو مستفيد سابق يملأ رقم التواصل والبنك والآيبان. يمكن إيقاف الميزتين من الإعدادات.",
+          "## الحماية من الفقد",
+          "- مسودة المستند غير المحفوظ تُحفظ تلقائيًا؛ إن أُغلقت الصفحة فجأة يعرض النظام استعادتها عند التشغيل التالي.",
+          "- عند مغادرة مستند معدَّل غير محفوظ يسألك النظام قبل تجاهل التعديلات.",
+          "## شريط الأدوات (Ribbon)",
+          "- على الشاشات العريضة يظهر شريط أدوات شبيه بـ Word (الرئيسية، إدراج، تخطيط، مراجعة، عرض) للتراجع والتنسيق والحجم. يمكنك تخصيصه (إظهار/إخفاء/ترتيب) من «تخصيص الشريط» وإعادته للافتراضي.",
+          "> تنسيق النص غير متاح في التقارير متعددة الصفحات (تقرير الزيارة) لأن الصفحات تُرتَّب تلقائيًا."
+        ],
+        "en": [
+          "## Typing and moving around",
+          "- Click any field and type. **Enter** moves to the next field and **Shift+Enter** to the previous one. In multi-line fields Enter adds a new line and **Ctrl+Enter** moves on.",
+          "- Tick boxes toggle with a click or the space bar. Some columns accept more than one option.",
+          "- The number is generated automatically (prefix, year and digits come from Settings) and the date starts as today.",
+          "- Required fields are checked on save: if one is missing the save is refused and the first missing field is highlighted.",
+          "## Calculations",
+          "- In the purchase order and payment order: line total = quantity × unit price, then subtotal, VAT (from Settings) and grand total.",
+          "- “Amount in words” is written automatically in Arabic, English or both, as set in Settings.",
+          "- The IBAN is validated: SA followed by 22 digits, including the check digits.",
+          "## Importing from an earlier document",
+          "- The “Import” button copies data from a saved document: a purchase order from a material requisition, and a goods receipt note or payment order from a purchase order. Project, items and supplier are carried over and the reference is recorded.",
+          "## Suggestions and smart fill",
+          "- While you type, suggestions from your earlier documents appear (supplier, project, unit, item…).",
+          "- Smart fill: picking an earlier supplier or beneficiary fills in the contact, bank and IBAN. Both can be turned off in Settings.",
+          "## Protection against loss",
+          "- The draft of an unsaved document is kept automatically; if the page closes unexpectedly the system offers to restore it on the next start.",
+          "- Leaving an edited, unsaved document asks you before discarding the changes.",
+          "## The ribbon",
+          "- On wide screens a Word-style ribbon (Home, Insert, Layout, Review, View) offers undo, formatting and zoom. Customize it (show/hide/reorder) with “Customize ribbon” and reset it to the default.",
+          "> Text formatting is not available in multi-page reports (the Site Visit Report) because pages are laid out automatically."
+        ]
+      }
+    },
+    {
+      "id": "saving",
+      "title": { "ar": "الحفظ والتعديل", "en": "Saving and editing" },
+      "ui": ["btnSave", "dlgMsg", "msgOk", "msgCancel"],
+      "body": {
+        "ar": [
+          "- «حفظ» (أو Ctrl+S) يكتب المستند وصوره في قاعدة البيانات في عملية واحدة: إما أن يُحفظ كله أو لا يُحفظ شيء، فلا يبقى مستند نصف محفوظ.",
+          "- شارة الحالة تُظهر «تم الحفظ» أو «غير محفوظ».",
+          "- الرقم فريد لكل نموذج: إن استُعمل رقمك لمستند آخر يرفض النظام الحفظ ويقترح أول رقم متاح.",
+          "- إن فتحت المستند نفسه في نافذتين وعدّلته في إحداهما، فعند الحفظ من الأخرى يسألك النظام هل تستبدل النسخة المحفوظة بنسختك، فلا يُكتب فوق عمل غيرك دون علمك.",
+          "- إن امتلأ تخزين المتصفح تظهر رسالة تطلب تنزيل نسخة احتياطية وحذف القديم.",
+          "- «حذف» ينقل المستند إلى **سلة المحذوفات** ويمكن استرجاعه خلال 30 يومًا، ثم يُمحى نهائيًا مع صوره."
+        ],
+        "en": [
+          "- “Save” (or Ctrl+S) writes the document and its photos to the database in one step: either all of it is saved or none of it, so there is never a half-saved document.",
+          "- The status badge shows “Saved” or “Unsaved”.",
+          "- The number is unique per form: if yours is already used by another document the save is refused and the next free number is suggested.",
+          "- If you open the same document in two windows and change it in one, saving from the other asks whether to replace the saved version with yours, so another edit is never overwritten silently.",
+          "- If browser storage is full a message asks you to download a backup and delete old items.",
+          "- “Delete” moves the document to the **trash**, where it can be restored for 30 days, after which it is erased permanently together with its photos."
+        ]
+      }
+    },
+    {
+      "id": "svr",
+      "title": { "ar": "تقرير زيارة الموقع", "en": "Site Visit Report" },
+      "ui": ["btnPhotoAdd", "btnPhotoCam", "btnPhotoClear"],
+      "body": {
+        "ar": [
+          "## صفحات جديدة تلقائيًا",
+          "تقرير الزيارة لا يقف عند صفحة واحدة: كلما امتلأت الصفحة تُفتح صفحة A4 جديدة تلقائيًا، سواء بسبب كثرة الملاحظات أو طول النص أو كثرة الصور. وتظهر على كل صفحة عبارة «صفحة X من N».",
+          "- **جدول الملاحظات**: اكتب في آخر صف يظهر صف جديد فارغ (حتى 120 صفًا). يتكرر رأس الجدول وتتكرر بيانات التقرير في أعلى كل صفحة تالية، ولا يُقسَّم الصف الواحد بين صفحتين.",
+          "- **النصوص الطويلة** (المقدمة، الملخص، التوصيات): تكتب نصًّا واحدًا متصلًا، وحين يمتلئ الحقل يستمر النص في الصفحة التالية تحت عنوان «تابع» دون قصّ. ويعود التقرير إلى صفحة واحدة إن حذفت النص.",
+          "- **الصور**: «إضافة صور» (يمكن اختيار عدة صور)، و«التقاط صورة» بكاميرا الهاتف، أو اسحب الصور وأفلتها على الصفحة أو الصقها. تُضغط الصور تلقائيًا وتُرتَّب ثلاثًا في كل صف، ولكل صورة تعليق ويمكن تقديمها أو تأخيرها أو حذفها (حتى 200 صورة).",
+          "## سجل الزيارات",
+          "كل تقرير محفوظ يُسجَّل في «سجل الزيارات»: بحث بالموقع أو الموضوع أو الشخص، وتصفية بالمشروع والتاريخ، وعدّاد للزيارات والصور والملاحظات، وتصدير CSV وSQL. راجع [السجلات والبحث](#records).",
+          "> قيد معروف: صف واحد في جدول الملاحظات لا يُقسَّم بين صفحتين، لذا يجب ألا يزيد ارتفاع الصف الواحد على صفحة كاملة."
+        ],
+        "en": [
+          "## New pages open automatically",
+          "A site visit report is not limited to one page: whenever a page fills up, a new A4 page opens automatically — because of many observations, long text or many photos. Every page shows “Page X of N”.",
+          "- **Observations table**: type in the last row and a new empty row appears (up to 120 rows). The table heading repeats and the report details repeat at the top of every following page; a single row is never split across two pages.",
+          "- **Long text** (introduction, summary, recommendations): you type one continuous text and, when the field fills a page, the text carries on in the next page under a “(cont.)” label without being cut. If you delete the text the report goes back to one page.",
+          "- **Photos**: “Add photos” (select several), “Take photo” with the phone camera, or drag and drop or paste images onto the page. Photos are compressed automatically and laid out three per row, each with a caption, and can be moved earlier or later or removed (up to 200 photos).",
+          "## The visits log",
+          "Every saved report is listed in the “Site visits log”: search by location, subject or person, filter by project and date, see counts of visits, photos and findings, and export CSV and SQL. See [Records and search](#records).",
+          "> Known limit: a single row of the observations table is not split between two pages, so one row should not be taller than a whole page."
+        ]
+      }
+    },
+    {
+      "id": "export",
+      "title": { "ar": "الطباعة والتصدير", "en": "Printing and export" },
+      "ui": ["btnPrint", "btnFormPrint", "btnExport", "btnFormExport", "dlgExp", "dlgReady", "btnDl", "btnShare", "btnAsk", "btnDir"],
+      "body": {
+        "ar": [
+          "## الصيغ",
+          "- **PDF**: للطباعة والإرسال؛ صفحة A4 لكل ورقة من المستند، بجودة عادية أو عالية.",
+          "- **Word (.docx)**: ملف قابل للتعديل بجداوله وتواقيعه وصوره.",
+          "- **Excel (.xlsx)**: ملف يحتفظ بمعادلات الحساب الحيّة (إجمالي السطر والمجموع والضريبة) وبالصور.",
+          "- «الثلاثة معًا» يُنشئ الصيغ كلها. اسم الملف هو رقم المستند.",
+          "## الطباعة",
+          "زر «طباعة» يفتح نافذة الطباعة في المتصفح: اختر طابعة أو «حفظ كـ PDF». كل ورقة تُطبع على صفحة A4 مستقلة، ولا تظهر أدوات النظام في الطباعة.",
+          "## أين تُحفظ الملفات؟",
+          "- **على الحاسوب** (Edge أو Chrome): يمكنك اختيار «مجلد حفظ» من الزر المخصص له؛ فتُحفظ الملفات فيه تلقائيًا بجانب ملف المستند، أو يسألك النظام في كل مرة، أو تُنزَّل إلى مجلد التنزيلات.",
+          "- **على الهاتف واللوحي**: «مشاركة / حفظ في…» لاختيار المكان (الملفات، Drive، واتساب، البريد…) أو تنزيل مباشر.",
+          "- من الإعدادات (تبويب «التصدير») تختار الطريقة، والصيغ التي تُصدَّر تلقائيًا عند الحفظ، وجودة PDF.",
+          "> إن لم يكن مجلد الحفظ متصلًا تظهر نافذة «الملف جاهز» لتختار «تنزيل» أو «مشاركة» أو «اختيار مكان الحفظ»."
+        ],
+        "en": [
+          "## Formats",
+          "- **PDF**: for printing and sending; one A4 page for each sheet of the document, in normal or high quality.",
+          "- **Word (.docx)**: an editable file with its tables, signatures and photos.",
+          "- **Excel (.xlsx)**: keeps the live calculation formulas (line totals, subtotal, VAT) and the photos.",
+          "- “All three” creates every format. The file name is the document number.",
+          "## Printing",
+          "The “Print” button opens the browser print dialog: choose a printer or “Save as PDF”. Each sheet prints on its own A4 page and the system's tools do not appear in the print.",
+          "## Where do the files go?",
+          "- **On a computer** (Edge or Chrome): you can choose a “save folder” with its button; files are then saved there automatically next to the document file, or the system asks you each time, or they go to the Downloads folder.",
+          "- **On phones and tablets**: “Share / Save to…” lets you pick the place (Files, Drive, WhatsApp, mail…) or download directly.",
+          "- In Settings (“Export” tab) you choose the method, the formats exported automatically on save, and the PDF quality.",
+          "> If the save folder is not connected, a “File ready” window offers “Download”, “Share” or “Choose where to save”."
+        ]
+      }
+    },
+    {
+      "id": "records",
+      "title": { "ar": "السجلات والبحث", "en": "Records and search" },
+      "ui": ["btnRecords", "dlg", "emptyTrash", "btnVisits", "dlgVisits", "vNew", "vCsv", "vSql", "btnCSV", "btnSql"],
+      "body": {
+        "ar": [
+          "## لوحة المعلومات",
+          "الصفحة الرئيسية تعرض عدد المستندات وإجمالي أوامر الشراء وأوامر الدفع، وبطاقات النماذج، وأحدث ثمانية مستندات، وإجراءات سريعة (جديد، سجل الزيارات، السجلات، نسخة احتياطية، قاعدة البيانات، الإعدادات).",
+          "## قائمة السجلات",
+          "- ابحث بالرقم أو الجهة أو البند أو المشروع، وصفِّ حسب النموذج.",
+          "- **فتح** المستند للتعديل، أو **تكرار** لإنشاء نسخة جديدة برقم جديد، أو **حذف** إلى سلة المحذوفات.",
+          "- في السلة: **استرجاع** (وإن كان رقمه قد استُعمل يقترح الرقم التالي) أو **حذف نهائي**. تُفرَّغ السلة تلقائيًا بعد 30 يومًا، ويمكنك تفريغها يدويًا.",
+          "## سجل الزيارات",
+          "جدول بكل تقارير زيارات المواقع مع عدّادات وتصفية وبحث، وزر «زيارة جديدة»، وتصدير CSV وSQL.",
+          "## التصدير إلى Excel وSQL",
+          "- «تصدير السجل (Excel / CSV)» يُنشئ جدولًا بكل المستندات.",
+          "- «تصدير قاعدة البيانات (SQL)» يُنشئ ملف SQL (جدول `documents` وجدول `site_visits`) يمكن تحميله في أي قاعدة بيانات مثل SQLite أو PostgreSQL للتحليل. وعند التحميل في MySQL أو MariaDB نفّذ أولًا الأمر المكتوب في أول الملف (`NO_BACKSLASH_ESCAPES`)."
+        ],
+        "en": [
+          "## The dashboard",
+          "The home page shows the number of documents, the totals of purchase orders and payment orders, the form tiles, the eight most recent documents and quick actions (New, Site visits, Records, Backup, Database, Settings).",
+          "## The records list",
+          "- Search by number, party, item or project, and filter by form.",
+          "- **Open** a document to edit it, **Duplicate** it to create a copy with a new number, or **Delete** it into the trash.",
+          "- In the trash: **Restore** (if its number has since been used the next number is suggested) or **Delete forever**. The trash empties itself after 30 days and you can also empty it by hand.",
+          "## The visits log",
+          "A table of every site-visit report with counters, filters and search, a “New visit” button, and CSV and SQL export.",
+          "## Export to Excel and SQL",
+          "- “Export register (Excel / CSV)” creates a table of all documents.",
+          "- “Export database (SQL)” creates an SQL file (a `documents` table and a `site_visits` table) that loads into any SQL database such as SQLite or PostgreSQL for analysis. To load it into MySQL or MariaDB, first run the command written at the top of the file (`NO_BACKSLASH_ESCAPES`)."
+        ]
+      }
+    },
+    {
+      "id": "database",
+      "title": { "ar": "قاعدة البيانات وسلامتها", "en": "The database and its integrity" },
+      "ui": ["btnDb", "dlgDb", "sDb"],
+      "body": {
+        "ar": [
+          "## أين تُحفظ بياناتك؟",
+          "في قاعدة بيانات **IndexedDB** داخل المتصفح على جهازك (باسم `sanad_db`): المستندات والصور وسلة المحذوفات وسجل النشاط. لا يوجد خادم ولا حساب ولا اتصال بالإنترنت.",
+          "## ما الذي يجعلها قوية؟",
+          "- **معاملات ذرّية**: حفظ المستند مع صوره وسجل النشاط يتم كله أو لا يتم.",
+          "- **ترقيم فريد** لكل نموذج تفرضه القاعدة نفسها، فلا يتكرر رقم حتى لو فُتح النظام في نافذتين.",
+          "- **أرقام مراجعة** تمنع الكتابة فوق تعديل أحدثته نافذة أخرى دون علمك.",
+          "- **سلة محذوفات** 30 يومًا و**سجل نشاط** (آخر 3000 عملية) يوضح ما أُنشئ وعُدّل وحُذف واسُترجع.",
+          "- **مزامنة النوافذ**: نافذتان مفتوحتان على النظام تتحدّثان تلقائيًا.",
+          "- **فحص السلامة والإصلاح**: زر «سلامة قاعدة البيانات» يفحص السجلات والصور والأرقام المكررة، ويُصلح الصور اليتيمة والإشارات إلى صور مفقودة بضغطة واحدة. ويمكنك طلب «تخزين محمي» حتى لا يحذف المتصفح بياناتك عند امتلاء القرص.",
+          "## حدود يجب أن تعرفها",
+          "- هي قاعدة بيانات **محلية** لا خادمية: لا تُشارَك بين الأجهزة تلقائيًا، والمتصفح الآخر أو الملف الشخصي الآخر له قاعدة مستقلة.",
+          "- مسح «بيانات الموقع» من المتصفح يحذف القاعدة. لذلك خذ [نسخة احتياطية](#backup) بانتظام."
+        ],
+        "en": [
+          "## Where is your data kept?",
+          "In an **IndexedDB** database inside the browser on your device (named `sanad_db`): documents, photos, the trash and the activity log. There is no server, no account and no internet connection.",
+          "## What makes it robust?",
+          "- **Atomic transactions**: saving a document with its photos and the activity log happens completely or not at all.",
+          "- **Unique numbering** per form enforced by the database itself, so a number is never duplicated even with two windows open.",
+          "- **Revision numbers** prevent overwriting a change made in another window without you knowing.",
+          "- A **30-day trash** and an **activity log** (last 3000 operations) showing what was created, changed, deleted and restored.",
+          "- **Window sync**: two windows open on the system update each other automatically.",
+          "- **Integrity check and repair**: the “Database health” button checks records, photos and duplicate numbers, and repairs orphan photos and references to missing photos in one click. You can also request “protected storage” so the browser does not evict your data when the disk is low.",
+          "## Limits you should know",
+          "- It is a **local** database, not a server: it is not shared between devices automatically, and another browser or profile has its own separate database.",
+          "- Clearing the browser's “site data” deletes the database. So take a [backup](#backup) regularly."
+        ]
+      }
+    },
+    {
+      "id": "backup",
+      "title": { "ar": "النسخ الاحتياطي والاستعادة", "en": "Backup and restore" },
+      "ui": ["btnBackup", "btnRestore", "sMigrate", "sErase", "sExportSet", "sImportSet"],
+      "body": {
+        "ar": [
+          "## نسخة احتياطية",
+          "«تنزيل نسخة احتياطية» يُنشئ ملف JSON واحدًا يحوي المستندات والصور وسلة المحذوفات والإعدادات، مع **بصمة تحقق** تكشف أي تلف. ينبّهك النظام إلى النسخ كل 7 أيام افتراضيًا (قابلة للتغيير).",
+          "## الاستعادة",
+          "1. اضغط «استعادة من نسخة» واختر الملف.",
+          "2. إن كان الملف تالفًا أو ناقصًا تظهر رسالة تحذير ويمكنك الإلغاء، فلا يُستورد شيء.",
+          "3. يسألك النظام هل تستعمل إعدادات النسخة أم تحتفظ بإعداداتك.",
+          "4. يظهر تقرير: كم مستندًا أُضيف أو حُدّث أو بقي كما هو.",
+          "- الاستعادة **لا تكتب فوق مستند أحدث** بنسخة أقدم، ولا تكرّر مستندًا موجودًا، وتُبلغك بالمستندات التي لم تُستورد لأن أرقامها مستعملة.",
+          "- الاستعادة مرتين لنفس الملف آمنة.",
+          "- تستورد أيضًا ملفات النسخة السابقة من النظام.",
+          "## نقل بياناتك إلى جهاز آخر",
+          "نزّل نسخة احتياطية على الجهاز الأول ثم استعدها على الثاني.",
+          "## مستندات النسخة السابقة",
+          "إن وُجدت مستندات محفوظة في التخزين القديم للمتصفح يعرض النظام نقلها إلى القاعدة عند التشغيل، ويمكنك تنفيذ ذلك لاحقًا من الإعدادات (تبويب «البيانات»). النسخة القديمة لا تُمَس.",
+          "## الإعدادات",
+          "«تصدير الإعدادات» و«استيراد الإعدادات» لنقل إعداداتك إلى جهاز آخر، و«استعادة الإعدادات الافتراضية» دون المساس بالمستندات.",
+          "## حذف كل شيء",
+          "«حذف كل المستندات والصور…» في منطقة الخطر بالإعدادات يمحو القاعدة بعد تأكيدين منفصلين. الإعدادات تبقى. نزّل نسخة احتياطية قبل ذلك."
+        ],
+        "en": [
+          "## Backup",
+          "“Download backup” creates one JSON file holding the documents, photos, trash and settings, with an **integrity checksum** that detects any damage. The system reminds you every 7 days by default (adjustable).",
+          "## Restore",
+          "1. Press “Restore from backup” and choose the file.",
+          "2. If the file is damaged or incomplete a warning appears and you can cancel, so nothing is imported.",
+          "3. The system asks whether to use the backup's settings or keep yours.",
+          "4. A report shows how many documents were added, updated or left as they were.",
+          "- Restoring **never overwrites a newer document** with an older copy, never duplicates an existing document, and tells you which documents were not imported because their numbers are in use.",
+          "- Restoring the same file twice is safe.",
+          "- Backup files from the earlier version of the system can also be imported.",
+          "## Moving your data to another device",
+          "Download a backup on the first device, then restore it on the second.",
+          "## Documents of the earlier version",
+          "If documents are found in the browser's old storage, the system offers to move them into the database at start-up; you can also do it later from Settings (“Data” tab). The old copy is left untouched.",
+          "## Settings",
+          "“Export settings” and “Import settings” move your settings to another device, and “Restore default settings” resets them without touching documents.",
+          "## Erase everything",
+          "“Erase all documents and photos…” in the danger zone of Settings wipes the database after two separate confirmations. Settings stay. Download a backup first."
+        ]
+      }
+    },
+    {
+      "id": "zoom",
+      "title": { "ar": "التكبير واللمس والهاتف", "en": "Zoom, touch and phones" },
+      "ui": ["zIn", "zOut", "zFit"],
+      "body": {
+        "ar": [
+          "- أزرار **+** و**−** و**ملاءمة العرض** (تعرض النسبة الحالية). الحدّان 25٪ و400٪.",
+          "- بالحاسوب: **Ctrl + عجلة الفأرة**، أو إيماءة القرص على لوحة اللمس، تكبّر حول مؤشر الفأرة.",
+          "- بالشاشات اللمسية: **اقرص بإصبعين** للتكبير أو التصغير حول موضع الإصبعين، وحرّك الإصبعين للتنقل. **النقر المزدوج** على موضع غير قابل للكتابة يقرّب إليه، وبنقرة مزدوجة أخرى تعود إلى ملاءمة العرض.",
+          "- على الهاتف تُصغَّر ورقة A4 لتناسب عرض الشاشة، وقائمة النماذج في درج جانبي، ولا يوجد تمرير أفقي للصفحة.",
+          "- يبقى مستوى التكبير الذي اخترته عند تحرير المستند وإضافة صفحات، ويتبع «ملاءمة العرض» تغيّر حجم النافذة."
+        ],
+        "en": [
+          "- **+**, **−** and **Fit to width** buttons (the middle one shows the current percentage). The limits are 25 % and 400 %.",
+          "- On a computer: **Ctrl + mouse wheel**, or a pinch gesture on the trackpad, zooms around the pointer.",
+          "- On touch screens: **pinch with two fingers** to zoom in or out around your fingers, and move both fingers to pan. **Double-tap** a non-editable spot to zoom in on it, and double-tap again to return to fit.",
+          "- On a phone the A4 sheet is scaled to the screen width, the list of forms lives in a side drawer, and the page has no sideways scrolling.",
+          "- The zoom level you choose is kept while you edit and add pages, and “Fit to width” follows window resizing."
+        ]
+      }
+    },
+    {
+      "id": "language",
+      "title": { "ar": "اللغة (عربي – English)", "en": "Language (Arabic – English)" },
+      "ui": ["btnLang"],
+      "body": {
+        "ar": [
+          "- زر اللغة في الشريط العلوي يبدّل واجهة النظام بين العربية (من اليمين إلى اليسار) والإنجليزية (من اليسار إلى اليمين) فورًا، وتُحفظ لغتك.",
+          "- عند أول تشغيل تُختار لغة المتصفح تلقائيًا، ويمكنك اختيارها أيضًا من نافذة الترحيب.",
+          "- **النماذج المطبوعة والمُصدَّرة ثنائية اللغة دائمًا** (عربي + English) بغض النظر عن لغة الواجهة.",
+          "- لغة «المبلغ كتابةً» مستقلة وتُضبط من الإعدادات: عربي أو إنجليزي أو كلاهما."
+        ],
+        "en": [
+          "- The language button in the top bar switches the interface between Arabic (right-to-left) and English (left-to-right) instantly, and your choice is remembered.",
+          "- On first run the browser's language is picked automatically, and you can also choose it in the welcome window.",
+          "- **Printed and exported forms are always bilingual** (Arabic + English) whatever the interface language.",
+          "- The language of “amount in words” is separate and set in Settings: Arabic, English or both."
+        ]
+      }
+    },
+    {
+      "id": "settings",
+      "title": { "ar": "الإعدادات", "en": "Settings" },
+      "ui": ["btnSet", "dlgSet", "saveSet", "sReset", "sLogoBtn", "sLogoReset"],
+      "body": {
+        "ar": [
+          "- **عام**: لغة الواجهة، لغة المبلغ كتابةً، اسم الشركة، المشاريع (مشروع في كل سطر) والمشروع الافتراضي، اسمك (يظهر في «أعدّه»)، نص التذييل، نسبة الضريبة، والشعار.",
+          "- **الترقيم**: استعمال السنة الحالية تلقائيًا، عدد الخانات، وإظهار السنة في الرقم، ولكل نموذج بادئة ورقم بداية. «الرقم التالي» = أعلى رقم محفوظ + 1 ولا يقل عن رقم البداية.",
+          "- **النماذج**: إخفاء النماذج التي لا تستعملها، وتسمية صناديق التوقيع (سطر لكل موقّع بصيغة «عربي | English»، من 2 إلى 6).",
+          "- **التصدير**: طريقة الحفظ على الحاسوب والهاتف، والصيغ التلقائية، وجودة PDF.",
+          "- **البيانات**: الاقتراحات والتعبئة الذكية، تذكير النسخ الاحتياطي، إحصاء المستندات، فحص قاعدة البيانات، استيراد مستندات النسخة السابقة، تصدير/استيراد الإعدادات، استعادة الافتراضي، ومنطقة الخطر.",
+          "> تغيير البادئة أو السنة لا يغيّر أرقام المستندات المحفوظة."
+        ],
+        "en": [
+          "- **General**: interface language, language of amount in words, company name, projects (one per line) and the default project, your name (shown as “Prepared by”), the footer text, the VAT rate and the logo.",
+          "- **Numbering**: use the current year automatically, number of digits, show the year in the number, and a prefix and start number for each form. “Next number” = highest saved number + 1, never below the start number.",
+          "- **Forms**: hide the forms you do not use and rename signature boxes (one line per signer as “Arabic | English”, from 2 to 6).",
+          "- **Export**: the saving method on computer and phone, the automatic formats, and the PDF quality.",
+          "- **Data**: suggestions and smart fill, the backup reminder, document counts, the database check, importing documents of the earlier version, exporting/importing settings, resetting to defaults, and the danger zone.",
+          "> Changing the prefix or year does not change the numbers of saved documents."
+        ]
+      }
+    },
+    {
+      "id": "help",
+      "title": { "ar": "هذا الدليل", "en": "This manual" },
+      "ui": ["btnHelp", "dlgHelp"],
+      "body": {
+        "ar": [
+          "افتح الدليل بزر «مساعدة» أو بالمفتاح **F1**. يحوي بحثًا فوريًا في كل الأقسام، وتُعرض لغته بحسب لغة الواجهة.",
+          "الدليل مولَّد من ملف الميزات `features.json` ومن تعريفات النماذج، فلا يتأخر عن النظام: إضافة ميزة أو نموذج تُضيفه إلى الدليل (راجع ملف CLAUDE.md لقاعدة التحديث)."
+        ],
+        "en": [
+          "Open the manual with the “Help” button or the **F1** key. It has instant search across all sections and is shown in the interface language.",
+          "The manual is generated from the `features.json` file and from the form definitions, so it cannot fall behind the system: adding a feature or a form adds it to the manual (see CLAUDE.md for the update rule)."
+        ]
+      }
+    }
+  ],
+
+  "shortcuts": [
+    { "keys": "Enter", "ar": "الحقل التالي (في الحقول متعددة الأسطر: سطر جديد)", "en": "Next field (in multi-line fields: new line)" },
+    { "keys": "Shift+Enter", "ar": "الحقل السابق", "en": "Previous field" },
+    { "keys": "Ctrl+Enter", "ar": "الحقل التالي من داخل حقل متعدد الأسطر", "en": "Next field from inside a multi-line field" },
+    { "keys": "Ctrl+S", "ar": "حفظ المستند", "en": "Save the document" },
+    { "keys": "Ctrl+P", "ar": "طباعة", "en": "Print" },
+    { "keys": "F1", "ar": "فتح الدليل", "en": "Open this manual" },
+    { "keys": "Ctrl + wheel", "ar": "تكبير/تصغير حول المؤشر", "en": "Zoom in/out around the pointer" }
+  ],
+
+  "faq": [
+    {
+      "q": { "ar": "هل تُرسل بياناتي إلى أي مكان؟", "en": "Is my data sent anywhere?" },
+      "a": { "ar": "لا. النظام ملف واحد يعمل في المتصفح، وكل شيء يُحفظ على جهازك. لا حسابات ولا خوادم ولا تتبّع.", "en": "No. The system is a single file that runs in the browser and everything is stored on your device. No accounts, servers or tracking." }
+    },
+    {
+      "q": { "ar": "فتحت النظام في متصفح آخر ولا أرى مستنداتي.", "en": "I opened the system in another browser and my documents are missing." },
+      "a": { "ar": "لكل متصفح وملف شخصي قاعدة بيانات مستقلة. افتح النظام في المتصفح الأصلي، أو انقل بياناتك: نزّل نسخة احتياطية هناك واستعدها هنا.", "en": "Each browser and profile has its own separate database. Open the system in the original browser, or move your data: download a backup there and restore it here." }
+    },
+    {
+      "q": { "ar": "هل يمكن أن يعمل عدة أشخاص على النظام نفسه؟", "en": "Can several people work on the same system?" },
+      "a": { "ar": "لكل جهاز قاعدة بياناته. للتبادل أرسل الملفات المُصدَّرة (PDF أو Word أو Excel) أو ملف النسخة الاحتياطية ليستعيده الطرف الآخر؛ الاستعادة تدمج المستندات دون تكرار ودون كتابة فوق الأحدث.", "en": "Each device has its own database. To exchange work send the exported files (PDF, Word or Excel) or a backup file for the other person to restore; restoring merges documents without duplicating them and without overwriting newer ones." }
+    },
+    {
+      "q": { "ar": "ماذا لو مسحتُ بيانات المتصفح؟", "en": "What if I clear the browser's data?" },
+      "a": { "ar": "تُحذف القاعدة معها. خذ نسخة احتياطية بانتظام، واطلب «تخزين محمي» من نافذة سلامة قاعدة البيانات.", "en": "The database is deleted with it. Take backups regularly and request “protected storage” from the Database health window." }
+    },
+    {
+      "q": { "ar": "تصدير PDF بطيء في تقرير طويل.", "en": "PDF export is slow for a long report." },
+      "a": { "ar": "كل صفحة تُحوَّل إلى صورة عالية الجودة. اختر جودة PDF «عادية» من الإعدادات (تبويب التصدير) لملفات أصغر وأسرع.", "en": "Each page is rendered as a high-quality image. Choose “Normal” PDF quality in Settings (Export tab) for smaller, faster files." }
+    },
+    {
+      "q": { "ar": "رسالة تقول إن الرقم مستخدم.", "en": "A message says the number is already used." },
+      "a": { "ar": "كل رقم فريد داخل النموذج. استعمل الرقم المقترح، أو غيّر الرقم يدويًا قبل الحفظ.", "en": "Every number is unique within a form. Use the suggested number, or change the number by hand before saving." }
+    },
+    {
+      "q": { "ar": "هل يمكنني إضافة نموذج جديد من الواجهة؟", "en": "Can I add a new form from the interface?" },
+      "a": { "ar": "النماذج معرَّفة في الشيفرة (الملف src/js/02-forms.js). يستطيع المطوّر إضافة نموذج فيظهر تلقائيًا في القوائم والتصدير وهذا الدليل. راجع CONTRIBUTING.md.", "en": "Forms are defined in the code (the file src/js/02-forms.js). A developer can add a form and it automatically appears in the menus, exports and this manual. See CONTRIBUTING.md." }
+    }
+  ],
+
+  "privacy": {
+    "ar": "لا يجمع النظام أي بيانات ولا يتصل بأي خادم. الخطوط والمكتبات مضمَّنة داخل الملف نفسه.",
+    "en": "The system collects no data and contacts no server. Fonts and libraries are embedded in the file itself."
+  },
+
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "ar": [
+        "إطلاق «سند»: نظام نماذج المشتريات وتقارير الزيارات (سبعة نماذج) في ملف واحد يعمل دون إنترنت.",
+        "تقرير زيارة الموقع يفتح صفحات جديدة تلقائيًا (للجدول والنصوص الطويلة والصور) مع ترقيم الصفحات وتكرار الرأس.",
+        "قاعدة بيانات IndexedDB قوية: معاملات ذرّية، ترقيم فريد، أرقام مراجعة، سلة 30 يومًا، سجل نشاط، فحص وإصلاح، ومزامنة النوافذ.",
+        "نسخ احتياطي بفحص سلامة، واستعادة آمنة، واستيراد مستندات النسخة السابقة، وتصدير CSV وSQL.",
+        "واجهة بلغتين (عربي – English) مع بقاء النماذج المطبوعة ثنائية اللغة.",
+        "تكبير وتصغير باللمس (القرص والنقر المزدوج) وبالحاسوب (Ctrl+عجلة)، وتخطيط مناسب للهاتف.",
+        "دليل مستخدم عربي/إنجليزي يتحدّث تلقائيًا مع كل إصدار.",
+        "النظام يبدأ فارغًا تمامًا بلا بيانات خاصة.",
+        "إصلاح: تصدير PDF كان معطّلًا في النسخة الأصلية بسبب خطأ في مكتبة jsPDF المضمَّنة.",
+        "إصلاح: تفقيط «ثلاثة ريال» صار «ثلاثة ريالات سعودية»، وخطأ تاريخ اليوم بالتوقيت العالمي.",
+        "تحصين الاستيراد: ملف إعدادات أو نسخة احتياطية معدّلة يدويًا أو خبيثة لم يعد يستطيع تعطيل النظام عند التشغيل، ولا استبدال صور مستند آخر، ولا فرض تاريخ تعديل مستقبلي. والشعار يُقبل صورة مضمَّنة فقط.",
+        "المتصفح نفسه يمنع أي اتصال بالإنترنت من الصفحة (سياسة أمان CSP)، وملف SQL المصدَّر لا يحتوي بايتات NUL ويحمل تنبيه MySQL في أوله.",
+        "تحصين الحفظ: حفظ واحد في كل مرة (النقر المزدوج لا يسبّب رسالة تعارض كاذبة)، وما كُتب أو أُضيف أثناء الحفظ يبقى «غير محفوظ» حتى حفظه فعلًا، وصور مستند حُذف وهو مفتوح تُحفظ من جديد فلا تضيع عند تفريغ السلة، ومفتاح Esc في رسالة استرجاع المسودة لا يحذفها، والاستعادة من نسخة احتياطية تُرجع صورة فقدتها قاعدة البيانات دون أن تمسّ الصور السليمة، وملف ليس ملف إعدادات يُرفض بدل أن يعيد الإعدادات إلى الافتراضي.",
+        "الترخيص: PolyForm Shield 1.0.0 (© 2026 Seyofi Intelligent Core) — الاستخدام مجاني ويُمنع استخدامه لتقديم منتج منافس؛ ويظهر إشعار الترخيص في آخر فصل «ما الجديد» داخل التطبيق وفي الدليل وفي ملف الصفحة نفسه."
+      ],
+      "en": [
+        "Launch of Sanad: a procurement-forms and site-visit system (seven forms) in a single file that works offline.",
+        "The Site Visit Report opens new pages automatically (for the table, long text and photos) with page numbers and a repeated header.",
+        "A robust IndexedDB database: atomic transactions, unique numbering, revision numbers, a 30-day trash, an activity log, integrity check and repair, and window sync.",
+        "Backup with an integrity check, safe restore, import of the earlier version's documents, and CSV and SQL export.",
+        "A bilingual interface (Arabic – English) while printed forms stay bilingual.",
+        "Touch zoom (pinch and double-tap) and desktop zoom (Ctrl+wheel), and a phone-friendly layout.",
+        "An Arabic/English user manual that updates automatically with every release.",
+        "The system starts completely empty with no private data.",
+        "Fix: PDF export was broken in the original file because of an error in the embedded jsPDF library.",
+        "Fix: amount-in-words grammar (“three riyals” now reads correctly in Arabic) and a today's-date error caused by UTC time.",
+        "Hardened imports: a hand-edited or hostile settings file or backup can no longer stop the app from starting, replace another document's photos, or force a future modification date. A logo is accepted only as an embedded image.",
+        "The browser itself now blocks any internet connection from the page (a Content-Security-Policy), and the exported SQL file contains no NUL bytes and carries a MySQL note at its top.",
+        "Hardened saving: one save at a time (a double click no longer raises a false conflict message); anything typed or added while a save is running stays “unsaved” until it really is saved; the photos of a document deleted while open are stored again so they survive emptying the trash; Esc on the draft-recovery prompt no longer deletes the draft; restoring a backup brings back a photo the database lost without touching healthy ones; and a file that is not a settings file is refused instead of resetting the settings.",
+        "Licence: PolyForm Shield 1.0.0 (© 2026 Seyofi Intelligent Core) — free to use, not to be used to provide a competing product; the licence notice appears at the end of the “What's new” chapter in the app and in the manual, and inside the page file itself."
+      ]
+    }
+  ],
+
+  "undocumented": {
+    "$comment": "Interface ids that need no manual entry on their own. Every other button or dialog id found in the code MUST be listed in a feature's \"ui\" array — the tests fail otherwise.",
+    "ids": []
+  }
+}

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Build (also regenerates the manual and CHANGELOG.md)
+        run: npm run build
+
+      - name: Generated files are committed and current
+        run: git diff --exit-code -- docs CHANGELOG.md
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Browser tests (Google Chrome)
+        run: npm run test:e2e
+        env:
+          PW_CHANNEL: chrome
+
+      - name: Keep the built file
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanad.html
+          path: dist/sanad.html
+          if-no-files-found: error

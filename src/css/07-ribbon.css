@@ -1,0 +1,47 @@
+/* ---------- Word-style ribbon ---------- */
+.word-ribbon { flex: none; --accent: var(--ink); background: #fff; border-bottom: 1px solid var(--edge); z-index: 10; }
+.ribbon-tabs { display: flex; align-items: flex-end; gap: 2px; padding: 4px 14px 0; background: var(--paper); border-bottom: 1px solid var(--edge); overflow-x: auto; }
+.ribbon-tab { border: 1px solid transparent; border-bottom: 0; background: transparent; padding: 5px 16px; border-radius: 8px 8px 0 0; font-weight: 700; font-size: 13px; color: var(--gray); white-space: nowrap; }
+.ribbon-tab:hover { color: var(--accent); }
+.ribbon-tab.active { background: #fff; border-color: var(--edge); color: var(--accent); margin-bottom: -1px; }
+.ribbon-customize { margin-inline-start: auto; border: 0; background: transparent; color: var(--gray); font-size: 12px; padding: 5px 10px; white-space: nowrap; }
+.ribbon-customize:hover { color: var(--accent); }
+.ribbon-panel { display: none; padding: 6px 14px 4px; gap: 4px; overflow-x: auto; min-height: 76px; }
+.ribbon-panel.active { display: flex; }
+.ribbon-group { display: flex; flex-direction: column; justify-content: space-between; padding-inline: 10px; border-inline-end: 1px solid var(--edge); }
+.ribbon-group:last-child { border-inline-end: 0; }
+.ribbon-group-body { display: flex; align-items: center; gap: 4px; flex: 1; }
+.ribbon-group-label { text-align: center; font-size: 11px; color: var(--gray); padding-top: 2px; }
+.ribbon-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 48px; padding: 4px 6px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--ink-deep); font-size: 11px; }
+.ribbon-btn .ri { font-size: 17px; line-height: 1.2; font-style: normal; }
+.ribbon-btn:hover { background: var(--ink-soft); border-color: #cfd4f0; }
+.ribbon-btn:active, .ribbon-btn.active { background: #d9dcf3; }
+.ribbon-btn.wide { min-width: 68px; }
+.ribbon-select { border: 1px solid var(--edge); border-radius: 6px; padding: 4px 6px; background: #fff; font-size: 12px; }
+.ribbon-color { width: 30px; height: 28px; border: 1px solid var(--edge); border-radius: 6px; padding: 1px; background: #fff; }
+.ribbon-sep { width: 1px; align-self: stretch; margin: 4px 4px; background: var(--edge); }
+.dashboard-mode .word-ribbon { display: none; }
+.word-ribbon.ribbon-compact .ribbon-panel { min-height: 0; padding-block: 3px; }
+.word-ribbon.ribbon-compact .ribbon-btn { flex-direction: row; gap: 4px; min-width: 0; padding: 3px 7px; }
+.word-ribbon.ribbon-compact .ribbon-btn .ri { font-size: 14px; }
+.word-ribbon.ribbon-compact .ribbon-group-label { display: none; }
+@media (max-width: 900px) { .word-ribbon { display: none; } }
+
+/* ribbon customisation dialog */
+.ribbon-custom-dialog { width: min(640px, 96vw); }
+.ribbon-custom-head h4 { margin: 0 0 4px; color: var(--ink-deep); }
+.ribbon-custom-head p { margin: 0 0 10px; color: var(--gray); font-size: 13px; line-height: 1.7; }
+.ribbon-custom-options { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.ribbon-custom-options label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.ribbon-custom-options input[type="color"] { width: 36px; height: 28px; padding: 1px; border: 1px solid var(--edge); border-radius: 6px; }
+.ribbon-custom-list { display: grid; gap: 8px; }
+.ribbon-custom-item { border: 1px solid var(--edge); border-radius: 10px; padding: 8px 12px; background: var(--paper); }
+.rc-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rc-head label { display: inline-flex; align-items: center; gap: 6px; }
+.rc-head button { border: 1px solid var(--edge); background: #fff; border-radius: 6px; width: 28px; height: 26px; margin-inline-start: 4px; font-size: 10px; color: var(--ink-deep); }
+.rc-head button:hover { border-color: var(--ink); }
+.rc-groups { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; padding-inline-start: 22px; font-size: 12.5px; }
+.rc-groups label { display: inline-flex; align-items: center; gap: 5px; }
+.ribbon-custom-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+.ribbon-custom-foot button { border: 1px solid var(--edge); background: #fff; border-radius: 8px; padding: 7px 16px; font-weight: 700; margin-inline-start: 6px; color: var(--ink-deep); }
+.ribbon-custom-foot button.primary { background: var(--ink); border-color: var(--ink); color: #fff; }

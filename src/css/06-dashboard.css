@@ -1,0 +1,52 @@
+/* ---------- dashboard ---------- */
+.dashboard { max-width: 1120px; margin: 0 auto; }
+.dash-hero { display: flex; align-items: center; gap: 16px; background: var(--ink-deep); color: #fff; border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; position: relative; overflow: hidden; }
+.dash-hero::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 96px; border-inline-start: 2px dashed rgba(255, 255, 255, 0.22); }
+.dash-hero h1 { margin: 0; font-size: 22px; }
+.dash-hero p { margin: 2px 0 0; opacity: 0.8; font-size: 13.5px; }
+.dash-hero-logo { height: 54px; max-width: 160px; background: #fff; border-radius: 8px; padding: 4px; object-fit: contain; }
+.dash-hero svg.dash-mark { width: 54px; height: 54px; }
+.dash-date { margin-inline-start: auto; text-align: center; padding-inline: 14px; min-width: 84px; z-index: 1; }
+.dash-date b { display: block; font-size: 16px; color: #ffd0ca; }
+.dash-date small { opacity: 0.75; font-size: 11px; }
+.dash-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.dash-card { background: #fff; border-radius: 12px; padding: 14px 16px; border: 1px solid var(--edge); border-inline-start: 5px solid var(--ink); display: flex; flex-direction: column; gap: 2px; box-shadow: var(--shadow); }
+.dash-card .label { font-size: 12.5px; color: var(--gray); font-weight: 700; }
+.dash-card .value { font-size: 26px; color: var(--ink-deep); line-height: 1.2; direction: ltr; text-align: start; unicode-bidi: plaintext; }
+.dash-card .sub { font-size: 11.5px; color: var(--gray); }
+.dash-card.accent { border-inline-start-color: var(--serial); }
+.dash-card.gold { border-inline-start-color: var(--ok); }
+.dash-card.purple { border-inline-start-color: #7a82c9; }
+.dash-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+.dash-panel { background: #fff; border: 1px solid var(--edge); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.dash-panel h2 { margin: 0 0 10px; font-size: 15.5px; color: var(--ink-deep); }
+.dash-panel h2 small { color: var(--gray); font-weight: 400; font-size: 12px; margin-inline-start: 6px; }
+.dash-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dash-type { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: start; background: var(--paper); border: 1px solid var(--edge); border-inline-end: 2px dashed var(--line); border-radius: 10px; padding: 10px 12px; color: var(--ink-deep); }
+.dash-type:hover { border-color: var(--ink); background: var(--ink-soft); }
+.dash-type b { display: block; font-size: 14px; }
+.dash-type small { color: var(--serial-ink); font-weight: 700; direction: ltr; unicode-bidi: plaintext; display: inline-block; font-size: 11px; }
+.dash-type strong { font-size: 20px; color: var(--ink); direction: ltr; }
+.dash-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--gray); }
+.dash-link { border: 0; background: transparent; color: var(--ink); font-weight: 700; text-decoration: underline; padding: 4px 6px; min-height: 28px; min-width: 28px; }
+.dash-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.dash-action { text-align: start; background: #fff; border: 1px solid var(--edge); border-radius: 10px; padding: 10px 12px; color: var(--ink-deep); }
+.dash-action:hover { border-color: var(--ink); background: var(--ink-soft); }
+.dash-action b { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.dash-action small { display: block; color: var(--gray); font-size: 11.5px; margin-top: 2px; line-height: 1.5; }
+.dash-table th, .dash-table td { padding: 8px 10px; text-align: start; font-size: 13px; border-bottom: 1px solid #e8ebf3; white-space: nowrap; }
+.dash-table th { color: var(--ink-deep); background: var(--paper); }
+.dash-table tbody tr[data-rec] { cursor: pointer; }
+.dash-table tbody tr[data-rec]:hover { background: #f6f7fc; }
+.dash-empty { text-align: center !important; color: var(--gray); padding: 22px 10px !important; white-space: normal !important; }
+@media (max-width: 900px) {
+  .dash-cards { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .dash-hero { padding: 14px; flex-wrap: wrap; }
+  .dash-hero::after { display: none; }
+  .dash-hero h1 { font-size: 18px; }
+  .dash-types, .dash-actions { grid-template-columns: 1fr; }
+  .dash-card .value { font-size: 22px; }
+}

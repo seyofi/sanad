@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build output — `npm run build` recreates it; releases attach it
+dist/
+
+# test artefacts
+tests/e2e/.shots/
+*.log
+
+# scratch files
+brand/_tmp*
+*.tmp
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

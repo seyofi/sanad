@@ -1,0 +1,14 @@
+#!/bin/sh
+# Enable once with:  npm run hooks
+# Fast checks only (a few seconds): the build must succeed, the generated manual must be up to date
+# and the unit tests must pass. The slower browser tests run in CI (and with `npm test`).
+set -e
+echo "pre-commit: build + manual check + unit tests"
+npm run --silent build
+npm run --silent docs:check
+npm run --silent test:unit
+# the build rewrites docs/ and CHANGELOG.md; stop if that left changes the commit does not include
+if ! git diff --quiet -- docs CHANGELOG.md; then
+  echo "pre-commit: the build regenerated docs/ or CHANGELOG.md — add them (git add docs CHANGELOG.md) and commit again." >&2
+  exit 1
+fi

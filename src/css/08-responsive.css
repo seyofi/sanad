@@ -1,0 +1,24 @@
+/* ---------- language direction helpers (interface only: sheets are always RTL bilingual) ---------- */
+html[dir="ltr"] .top .brand { margin-inline-end: 10px; }
+html[dir="ltr"] .nav button, html[dir="ltr"] .side .tools button { text-align: start; }
+html[dir="ltr"] .help-body { direction: ltr; }
+html[dir="rtl"] .sug { direction: rtl; }
+/* sheets keep their own direction no matter the interface language */
+.sheet, .sheet * { text-align-last: auto; }
+.sheet { direction: rtl; }
+
+/* ---------- large screens ---------- */
+@media (min-width: 1440px) {
+  .side { width: 244px; }
+  .dashboard { max-width: 1240px; }
+}
+/* ---------- landscape phones ---------- */
+@media (orientation: landscape) and (max-height: 560px) {
+  .top { min-height: 42px; padding-block: 3px; }
+  .titlebar { padding-block: 4px; }
+  dialog { max-height: 98dvh; }
+}
+@media (max-width: 360px) {
+  .top button { padding: 6px 8px; }
+  .dash-hero h1 { font-size: 16px; }
+}

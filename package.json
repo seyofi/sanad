@@ -1,0 +1,29 @@
+{
+  "name": "sanad-forms",
+  "version": "1.0.0",
+  "description": "Offline-first bilingual (Arabic/English) procurement & site-visit forms system — single-file web app. نظام نماذج المشتريات وتقارير الزيارات ثنائي اللغة يعمل دون اتصال.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "docs": "node scripts/build-docs.mjs",
+    "docs:check": "node scripts/build-docs.mjs --check",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.test.mjs",
+    "test": "npm run build && npm run docs:check && npm run test:unit && npm run test:e2e",
+    "screenshots": "node scripts/screenshots.mjs",
+    "brand": "node scripts/brand.mjs",
+    "hooks": "node scripts/install-hooks.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "fflate": "^0.8.3",
+    "opentype.js": "^2.0.0",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2"
+  }
+}
